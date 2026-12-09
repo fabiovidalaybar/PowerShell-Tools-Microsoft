@@ -80,9 +80,11 @@ $reporte = foreach ($sku in $skusPagadas) {
 $reporte | Sort-Object Total -Descending | Format-Table -AutoSize
 $reporte | Select-Object Licencia, Observaciones | Format-Table -Wrap
 
-# --- Ruta del archivo: misma carpeta del script, con la fecha en el nombre ---
+# --- Ruta del archivo: carpeta Descargas del usuario, con la fecha en el nombre ---
+# Se le pregunta a Windows dónde está realmente Descargas (sirve aunque la hayan movido o redirigido)
+$carpetaDescargas = (New-Object -ComObject Shell.Application).NameSpace('shell:Downloads').Self.Path
 $fecha = Get-Date -Format 'yyyy-MM-dd'
-$rutaExcel = Join-Path $PSScriptRoot ("Licencias_M365_{0}.xlsx" -f $fecha)
+$rutaExcel = Join-Path $carpetaDescargas ("Licencias_M365_{0}.xlsx" -f $fecha)
 
 # Si ya existe un archivo de hoy, se borra para generarlo limpio
 if (Test-Path $rutaExcel) { Remove-Item $rutaExcel }
